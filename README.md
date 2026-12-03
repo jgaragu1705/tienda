@@ -2,7 +2,9 @@
 
 # Tienda online
 
-Proyecto final del módulo de Desarrollo Web en Entorno Servidor (DWES), correspondiente al ciclo formativo de Desarrollo de Aplicaciones Web (DAW).
+Proyecto final del módulo de **Desarrollo Web en Entorno Servidor (DWES)**,  del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**.
+
+El proyecto consiste en desarrollar una tienda online utilizando Spring Boot, con una interfaz web renderizada en el servidor mediante Thymeleaf y una API REST.
 
 ## Tecnologías utilizadas
 
@@ -10,6 +12,7 @@ Proyecto final del módulo de Desarrollo Web en Entorno Servidor (DWES), corresp
 - Spring Boot 4.2.0
 - Maven
 - Spring Data JPA
+- Hibernate
 - Spring Security
 - Thymeleaf
 - MySQL 8.0
@@ -17,25 +20,54 @@ Proyecto final del módulo de Desarrollo Web en Entorno Servidor (DWES), corresp
 
 ## Requisitos previos
 
+Para ejecutar el proyecto es necesario tener instalados:
+
 - Java 21
 - Docker Desktop
 - Git
 
 ## Base de datos
 
-La base de datos se ejecuta mediante Docker Compose.
+La aplicación utiliza MySQL 8.0 como sistema gestor de bases de datos. El servicio se ejecuta mediante Docker Compose.
 
-Para iniciar el contenedor de MySQL:
+### Configuración de la base de datos
+
+| Parámetro | Valor |
+|---|---|
+| Base de datos | `tienda` |
+| Usuario | `tienda_user` |
+| Contraseña | `tienda1234` |
+| Puerto | `3306` |
+
+Estas credenciales son únicamente para el entorno local de desarrollo.
+
+### Iniciar la base de datos
+
+Desde la carpeta raíz del proyecto, ejecutar:
 
 ```bash
 docker compose up -d
 ```
 
-La configuración de la base de datos se encuentra en el archivo `docker-compose.yml`.
+Para comprobar que el contenedor está funcionando:
+
+```bash
+docker ps
+```
+
+### Detener la base de datos
+
+```bash
+docker compose down
+```
+
+Los datos se conservan mediante un volumen de Docker.
 
 ## Ejecución del proyecto
 
-Para iniciar la aplicación desde Windows:
+Una vez iniciada la base de datos, ejecutar la aplicación desde la carpeta raíz del proyecto.
+
+En Windows:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -43,5 +75,11 @@ Para iniciar la aplicación desde Windows:
 
 La aplicación estará disponible en:
 
-`http://localhost:8080`
+http://localhost:8080
+
+## Repositorio
+
+Repositorio público de GitHub:
+
+https://github.com/jgaragu1705/tienda
 
