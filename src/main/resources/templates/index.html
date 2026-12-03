@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Tienda</title>
+</head>
+<body>
+
+    <h1>Tienda online</h1>
+
+    <div sec:authorize="isAuthenticated()">
+        <p>Usuario autenticado:</p>
+        <p sec:authentication="name"></p>
+    </div>
+
+    <div sec:authorize="isAnonymous()">
+        <p>Usuario anónimo</p>
+    </div>
+
+</body>
+</html>
