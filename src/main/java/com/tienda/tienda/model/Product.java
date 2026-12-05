@@ -1,10 +1,13 @@
+
 package com.tienda.tienda.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -21,11 +24,14 @@ public class Product {
     @Column(nullable = false)
     private String name;
 
+    @Size(max = 16000, message = "La descripción no puede superar los 16000 caracteres")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @NotNull(message = "El precio es obligatorio")
     @Positive(message = "El precio debe ser mayor que cero")
-    @Column(nullable = false)
+    @Digits(integer = 8, fraction = 2, message = "El precio no puede tener más de 8 cifras enteras y 2 decimales")
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
     @NotNull(message = "El stock es obligatorio")

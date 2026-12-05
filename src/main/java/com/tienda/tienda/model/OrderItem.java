@@ -1,6 +1,8 @@
+
 package com.tienda.tienda.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -20,7 +22,8 @@ public class OrderItem {
 
     @NotNull(message = "El precio unitario es obligatorio")
     @Positive(message = "El precio unitario debe ser mayor que cero")
-    @Column(nullable = false)
+    @Digits(integer = 8, fraction = 2, message = "El precio unitario no puede tener más de 8 cifras enteras y 2 decimales")
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
 
     @NotNull(message = "El pedido es obligatorio")

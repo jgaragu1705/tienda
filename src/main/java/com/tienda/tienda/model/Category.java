@@ -1,7 +1,9 @@
+
 package com.tienda.tienda.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Category {
@@ -15,7 +17,8 @@ public class Category {
     private String name;
 
     @NotBlank(message = "La descripción es obligatoria")
-    @Column(nullable = false)
+    @Size(max = 16000, message = "La descripción no puede superar los 16000 caracteres")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
     public Category() {

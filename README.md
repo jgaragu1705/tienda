@@ -1,8 +1,6 @@
-
-
 # Tienda online
 
-Proyecto final del módulo de **Desarrollo Web en Entorno Servidor (DWES)**,  del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**.
+Proyecto final del módulo de **Desarrollo Web en Entorno Servidor (DWES)**, del ciclo formativo de **Desarrollo de Aplicaciones Web (DAW)**.
 
 El proyecto consiste en desarrollar una tienda online utilizando Spring Boot, con una interfaz web renderizada en el servidor mediante Thymeleaf y una API REST.
 
@@ -67,10 +65,16 @@ Los datos se conservan mediante un volumen de Docker.
 
 Una vez iniciada la base de datos, ejecutar la aplicación desde la carpeta raíz del proyecto.
 
-En Windows:
+**En Windows:**
 
 ```powershell
 .\mvnw.cmd spring-boot:run
+```
+
+**En Linux y macOS:**
+
+```bash
+./mvnw spring-boot:run
 ```
 
 La aplicación estará disponible en:
@@ -82,4 +86,3 @@ http://localhost:8080
 Repositorio público de GitHub:
 
 https://github.com/jgaragu1705/tienda
-
