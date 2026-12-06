@@ -9,6 +9,7 @@ import com.tienda.tienda.model.OrderItem;
 import com.tienda.tienda.model.OrderStatus;
 import com.tienda.tienda.model.Product;
 import com.tienda.tienda.repository.OrderRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,7 +38,7 @@ public class OrderService {
                              String authenticatedUsername) {
         AppUser user = userService.findByUsername(authenticatedUsername);
 
-        if (quantities == null || quantities.isEmpty()) {
+        if (quantities == null) {
             throw new OperationNotAllowedException(
                     "El pedido debe contener al menos un producto"
             );
@@ -118,7 +119,9 @@ public class OrderService {
             );
         }
 
-        return orderRepository.findAll();
+        return orderRepository.findAll(
+                Sort.by(Sort.Direction.DESC, "createdAt")
+        );
     }
 
     public Order findOrderDetail(Long orderId,
@@ -126,14 +129,7 @@ public class OrderService {
         Order order = findOrder(orderId);
         AppUser user = userService.findByUsername(authenticatedUsername);
 
-        boolean isOwner = order.getUser().getUsername()
-                .equals(user.getUsername());
-
-        if (!isOwner && !isManagerOrAdmin(user)) {
-            throw new AccessDeniedException(
-                    "No tienes permiso para consultar este pedido"
-            );
-        }
+        checkOrderAccess(order, user);
 
         return order;
     }
@@ -174,14 +170,7 @@ public class OrderService {
         Order order = findOrder(orderId);
         AppUser user = userService.findByUsername(authenticatedUsername);
 
-        boolean isOwner = order.getUser().getUsername()
-                .equals(user.getUsername());
-
-        if (!isOwner && !isManagerOrAdmin(user)) {
-            throw new AccessDeniedException(
-                    "No tienes permiso para cancelar este pedido"
-            );
-        }
+        checkOrderAccess(order, user);
 
         if (order.getStatus() != OrderStatus.PENDING) {
             throw new OperationNotAllowedException(
@@ -205,6 +194,17 @@ public class OrderService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Pedido no encontrado con ID: " + orderId
                 ));
+    }
+
+    private void checkOrderAccess(Order order, AppUser user) {
+        boolean isOwner = order.getUser().getUsername()
+                .equals(user.getUsername());
+
+        if (!isOwner && !isManagerOrAdmin(user)) {
+            throw new AccessDeniedException(
+                    "No tienes permiso para acceder a este pedido"
+            );
+        }
     }
 
     private boolean isManagerOrAdmin(AppUser user) {
