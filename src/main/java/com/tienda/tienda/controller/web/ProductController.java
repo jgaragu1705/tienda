@@ -19,8 +19,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.List;
-
 @Controller
 public class ProductController {
 
@@ -72,21 +70,7 @@ public class ProductController {
     public String editForm(@PathVariable Long id, Model model) {
         Product product = productService.findById(id);
 
-        ProductForm form = new ProductForm();
-        form.setId(product.getId());
-        form.setName(product.getName());
-        form.setDescription(product.getDescription());
-        form.setPrice(product.getPrice());
-        form.setStock(product.getStock());
-        form.setCategoryId(product.getCategory().getId());
-        form.setBrandId(product.getBrand().getId());
-        form.setTagIds(
-                product.getTags().stream()
-                        .map(Tag::getId)
-                        .toList()
-        );
-
-        model.addAttribute("productForm", form);
+        model.addAttribute("productForm", toProductForm(product));
         addFormData(model);
 
         return "products/form";
@@ -135,6 +119,24 @@ public class ProductController {
         }
 
         return "redirect:/products";
+    }
+
+    private ProductForm toProductForm(Product product) {
+        ProductForm form = new ProductForm();
+
+        form.setId(product.getId());
+        form.setName(product.getName());
+        form.setDescription(product.getDescription());
+        form.setPrice(product.getPrice());
+        form.setStock(product.getStock());
+        form.setCategoryId(product.getCategory().getId());
+        form.setBrandId(product.getBrand().getId());
+
+        for (Tag tag : product.getTags()) {
+            form.getTagIds().add(tag.getId());
+        }
+
+        return form;
     }
 
     private void addFormData(Model model) {
