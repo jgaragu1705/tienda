@@ -26,9 +26,13 @@ public class CustomUserDetailsService implements UserDetailsService {
                         "No se ha encontrado el usuario: " + username
                 ));
 
-        String[] roles = appUser.getRoles().stream()
-                .map(role -> role.getName())
-                .toArray(String[]::new);
+        String[] roles = new String[appUser.getRoles().size()];
+
+        int i = 0;
+        for (var role : appUser.getRoles()) {
+            roles[i] = role.getName();
+            i++;
+        }
 
         return User.builder()
                 .username(appUser.getUsername())
