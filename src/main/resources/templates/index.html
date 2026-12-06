@@ -1,24 +1,28 @@
-
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio - Tienda</title>
-</head>
-<body>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
 
-    <h1>Tienda online</h1>
+<head>
+    <title>Inicio</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Bienvenido a la tienda online</h2>
 
     <div sec:authorize="isAuthenticated()">
-        <p>Usuario autenticado:</p>
-        <p sec:authentication="name"></p>
+        <p>Has iniciado sesión como:</p>
+        <strong sec:authentication="name"></strong>
     </div>
 
     <div sec:authorize="isAnonymous()">
-        <p>Usuario anónimo</p>
+        <p>Estás navegando como usuario anónimo.</p>
+        <p>Inicia sesión para acceder a las funcionalidades de tu cuenta.</p>
     </div>
 
+</main>
 </body>
 </html>

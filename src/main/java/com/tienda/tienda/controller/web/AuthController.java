@@ -51,7 +51,7 @@ public class AuthController {
                     "duplicate",
                     e.getMessage()
             );
-            return "registro";
+            return "register";
         }
 
         redirectAttributes.addFlashAttribute(
