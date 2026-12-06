@@ -1,6 +1,7 @@
 package com.tienda.tienda.service;
 
 import com.tienda.tienda.model.AppUser;
+import com.tienda.tienda.model.Role;
 import com.tienda.tienda.repository.AppUserRepository;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -29,7 +30,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         String[] roles = new String[appUser.getRoles().size()];
 
         int i = 0;
-        for (var role : appUser.getRoles()) {
+        for (Role role : appUser.getRoles()) {
             roles[i] = role.getName();
             i++;
         }
