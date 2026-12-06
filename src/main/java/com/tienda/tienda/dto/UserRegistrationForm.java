@@ -16,7 +16,7 @@ public record UserRegistrationForm(
         String email,
 
         @NotBlank(message = "La contraseña es obligatoria")
-        @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
+        @Size(min = 6, max = 18, message = "La contraseña debe tener entre 6 y 18 caracteres")
         String password
 
 ) {
