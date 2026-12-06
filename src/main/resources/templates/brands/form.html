@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title th:text="${brand.id == null ? 'Nueva marca' : 'Editar marca'}">
+        Marca
+    </title>
+</head>
+
+<body>
+<main>
+
+    <h2 th:if="${brand.id == null}">Nueva marca</h2>
+    <h2 th:unless="${brand.id == null}">Editar marca</h2>
+
+    <form th:action="@{/brands/guardar}"
+          th:object="${brand}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="name">Nombre</label>
+            <input type="text" id="name" th:field="*{name}">
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"></p>
+        </div>
+
+        <div>
+            <label for="country">País</label>
+            <input type="text" id="country" th:field="*{country}">
+
+            <p th:if="${#fields.hasErrors('country')}"
+               th:errors="*{country}"></p>
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/brands}">Cancelar</a>
+
+    </form>
+
+</main>
+</body>
+</html>

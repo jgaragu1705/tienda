@@ -16,7 +16,7 @@ public class WebExceptionHandler {
             ResourceNotFoundException e,
             Model model) {
 
-        model.addAttribute("mensaje", e.getMessage());
+        model.addAttribute("error", e.getMessage());
 
         return "error/404";
     }
