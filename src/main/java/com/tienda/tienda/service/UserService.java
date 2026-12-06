@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -35,14 +36,14 @@ public class UserService {
 
     public AppUser register(UserRegistrationForm form) {
 
-        if (appUserRepository.existsByUsername(form.username())) {
+        if (appUserRepository.existsByUsernameIgnoreCase(form.username())) {
             throw new DuplicateResourceException(
                     "username",
                     "El nombre de usuario ya está registrado"
             );
         }
 
-        if (appUserRepository.existsByEmail(form.email())) {
+        if (appUserRepository.existsByEmailIgnoreCase(form.email())) {
             throw new DuplicateResourceException(
                     "email",
                     "El correo electrónico ya está registrado"
@@ -104,11 +105,8 @@ public class UserService {
 
         boolean isSameUser = user.getUsername().equals(authenticatedUsername);
 
-        boolean hasAdminRole = user.getRoles().stream()
-                .anyMatch(role -> role.getName().equals("ADMIN"));
-
-        boolean keepsAdminRole = roles.stream()
-                .anyMatch(role -> role.getName().equals("ADMIN"));
+        boolean hasAdminRole = hasRole(user.getRoles(), "ADMIN");
+        boolean keepsAdminRole = hasRole(roles, "ADMIN");
 
         if (isSameUser && hasAdminRole && !keepsAdminRole) {
             throw new OperationNotAllowedException(
@@ -137,5 +135,15 @@ public class UserService {
         user.setEnabled(enabled);
 
         return appUserRepository.save(user);
+    }
+
+    private boolean hasRole(Collection<Role> roles, String roleName) {
+        for (Role role : roles) {
+            if (role.getName().equals(roleName)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
