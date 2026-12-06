@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Gestionar pedidos</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Todos los pedidos</h2>
+
+    <p th:if="${#lists.isEmpty(orders)}">
+        No hay pedidos registrados.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(orders)}" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Total</th>
+                <th>Detalle</th>
+                <th>Cambiar estado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="view : ${orders}">
+                <td th:text="${view.order.id}"></td>
+                <td th:text="${view.order.user.username}"></td>
+                <td th:text="${view.order.createdAt}"></td>
+                <td th:text="${view.order.status}"></td>
+                <td th:text="${view.total}"></td>
+
+                <td>
+                    <a th:href="@{/pedidos/{id}(id=${view.order.id})}">
+                        Ver detalle
+                    </a>
+                </td>
+
+                <td>
+                    <form th:action="@{/pedidos/{id}/estado(id=${view.order.id})}"
+                          method="post">
+
+                        <select name="status">
+                            <option th:each="status : ${statuses}"
+                                    th:value="${status}"
+                                    th:text="${status}">
+                            </option>
+                        </select>
+
+                        <button type="submit">Actualizar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

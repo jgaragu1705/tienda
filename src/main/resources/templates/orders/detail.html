@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Detalle del pedido</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Pedido <span th:text="${order.id}"></span></h2>
+
+    <p>
+        <strong>Fecha:</strong>
+        <span th:text="${order.createdAt}"></span>
+    </p>
+
+    <p>
+        <strong>Estado:</strong>
+        <span th:text="${order.status}"></span>
+    </p>
+
+    <p>
+        <strong>Cliente:</strong>
+        <span th:text="${order.user.username}"></span>
+    </p>
+
+    <h3>Productos del pedido</h3>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio unitario</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.unitPrice}"></td>
+                <td th:text="${item.quantity}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>
+        Total:
+        <span th:text="${total}"></span>
+    </h3>
+
+    <form th:if="${order.status.name() == 'PENDING'}"
+          th:action="@{/pedidos/{id}/cancelar(id=${order.id})}"
+          method="post">
+
+        <button type="submit">Cancelar pedido</button>
+    </form>
+
+    <p>
+        <a th:href="@{/pedidos/mis}"
+           sec:authorize="hasRole('CLIENTE')">
+            Volver a mis pedidos
+        </a>
+
+        <a th:href="@{/pedidos}"
+           sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+            Volver a todos los pedidos
+        </a>
+    </p>
+
+</main>
+</body>
+</html>

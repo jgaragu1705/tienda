@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Mis pedidos</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Mis pedidos</h2>
+
+    <p>
+        <a th:href="@{/pedidos/nuevo}">Crear nuevo pedido</a>
+    </p>
+
+    <p th:if="${#lists.isEmpty(orders)}">
+        Todavía no has realizado ningún pedido.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(orders)}" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="view : ${orders}">
+                <td th:text="${view.order.id}"></td>
+                <td th:text="${view.order.createdAt}"></td>
+                <td th:text="${view.order.status}"></td>
+                <td th:text="${view.total}"></td>
+                <td>
+                    <a th:href="@{/pedidos/{id}(id=${view.order.id})}">
+                        Ver detalle
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

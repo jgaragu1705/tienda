@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Nuevo pedido</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Crear pedido</h2>
+
+    <p>Indica las cantidades que deseas comprar. Deja en cero los productos que no quieras.</p>
+
+    <form th:action="@{/pedidos/guardar}"
+          th:object="${orderForm}"
+          method="post">
+
+        <p th:if="${#lists.isEmpty(products)}">
+            No hay productos disponibles.
+        </p>
+
+        <table th:if="${not #lists.isEmpty(products)}" border="1">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock disponible</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td th:text="${product.name}"></td>
+                    <td th:text="${product.price}"></td>
+                    <td th:text="${product.stock}"></td>
+                    <td>
+                        <input type="number"
+                               th:name="|quantities[${product.id}]|"
+                               min="0"
+                               value="0">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="submit"
+                th:if="${not #lists.isEmpty(products)}">
+            Crear pedido
+        </button>
+
+    </form>
+
+    <p>
+        <a th:href="@{/pedidos/mis}">Volver a mis pedidos</a>
+    </p>
+
+</main>
+</body>
+</html>
