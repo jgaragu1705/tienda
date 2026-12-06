@@ -1,4 +1,3 @@
-
 package com.tienda.tienda.controller.web;
 
 import com.tienda.tienda.dto.UserRegistrationForm;
@@ -51,7 +50,7 @@ public class AuthController {
                     "duplicate",
                     e.getMessage()
             );
-            return "register";
+            return "registro";
         }
 
         redirectAttributes.addFlashAttribute(
