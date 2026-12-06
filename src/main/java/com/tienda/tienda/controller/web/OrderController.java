@@ -29,8 +29,7 @@ public class OrderController {
     private final OrderService orderService;
     private final ProductService productService;
 
-    public OrderController(OrderService orderService,
-                           ProductService productService) {
+    public OrderController(OrderService orderService, ProductService productService) {
         this.orderService = orderService;
         this.productService = productService;
     }
@@ -39,7 +38,6 @@ public class OrderController {
     public String newOrder(Model model) {
         model.addAttribute("orderForm", new OrderForm());
         model.addAttribute("products", productService.findAll());
-
         return "orders/new";
     }
 
@@ -48,7 +46,6 @@ public class OrderController {
             @Valid @ModelAttribute("orderForm") OrderForm form,
             BindingResult bindingResult,
             Principal principal,
-            Model model,
             RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
@@ -56,29 +53,19 @@ public class OrderController {
                     "error",
                     "Introduce cantidades numéricas válidas para los productos."
             );
-
             return "redirect:/pedidos/nuevo";
         }
 
         try {
-            orderService.createOrder(
-                    form.getQuantities(),
-                    principal.getName()
-            );
-
+            orderService.createOrder(form.getQuantities(), principal.getName());
             redirectAttributes.addFlashAttribute(
                     "mensaje",
                     "El pedido se ha creado correctamente."
             );
-
             return "redirect:/pedidos/mis";
 
         } catch (InsufficientStockException | OperationNotAllowedException e) {
-            redirectAttributes.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
-
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
             return "redirect:/pedidos/nuevo";
         }
     }
@@ -86,19 +73,15 @@ public class OrderController {
     @GetMapping("/pedidos/mis")
     public String myOrders(Principal principal, Model model) {
         List<Order> orders = orderService.findMyOrders(principal.getName());
-
         model.addAttribute("orders", toOrderViews(orders));
-
-        return "orders/my";
+        return "orders/mine";
     }
 
     @GetMapping("/pedidos")
     public String allOrders(Principal principal, Model model) {
         List<Order> orders = orderService.findAllOrders(principal.getName());
-
         model.addAttribute("orders", toOrderViews(orders));
         model.addAttribute("statuses", OrderStatus.values());
-
         return "orders/list";
     }
 
@@ -109,10 +92,8 @@ public class OrderController {
             Model model) {
 
         Order order = orderService.findOrderDetail(id, principal.getName());
-
         model.addAttribute("order", order);
         model.addAttribute("total", orderService.calculateTotal(order));
-
         return "orders/detail";
     }
 
@@ -124,17 +105,12 @@ public class OrderController {
 
         try {
             orderService.cancelOrder(id, principal.getName());
-
             redirectAttributes.addFlashAttribute(
                     "mensaje",
                     "El pedido se ha cancelado correctamente."
             );
-
         } catch (OperationNotAllowedException e) {
-            redirectAttributes.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
 
         return "redirect:/pedidos/" + id;
@@ -149,17 +125,12 @@ public class OrderController {
 
         try {
             orderService.changeStatus(id, status, principal.getName());
-
             redirectAttributes.addFlashAttribute(
                     "mensaje",
                     "El estado del pedido se ha actualizado correctamente."
             );
-
         } catch (OperationNotAllowedException e) {
-            redirectAttributes.addFlashAttribute(
-                    "error",
-                    e.getMessage()
-            );
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
 
         return "redirect:/pedidos";
