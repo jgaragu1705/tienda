@@ -190,7 +190,7 @@ public class OrderService {
     }
 
     private Order findOrder(Long orderId) {
-        return orderRepository.findById(orderId)
+        return orderRepository.findWithDetailsById(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Pedido no encontrado con ID: " + orderId
                 ));
