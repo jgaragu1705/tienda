@@ -25,17 +25,15 @@ public class UserService {
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(
-            AppUserRepository appUserRepository,
-            RoleRepository roleRepository,
-            PasswordEncoder passwordEncoder) {
+    public UserService(AppUserRepository appUserRepository,
+                       RoleRepository roleRepository,
+                       PasswordEncoder passwordEncoder) {
         this.appUserRepository = appUserRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     public AppUser register(UserRegistrationForm form) {
-
         if (appUserRepository.existsByUsernameIgnoreCase(form.username())) {
             throw new DuplicateResourceException(
                     "username",
@@ -82,11 +80,9 @@ public class UserService {
                 ));
     }
 
-    public AppUser changeRoles(
-            Long userId,
-            List<Long> roleIds,
-            String authenticatedUsername) {
-
+    public AppUser changeRoles(Long userId,
+                               List<Long> roleIds,
+                               String authenticatedUsername) {
         AppUser user = findById(userId);
 
         if (roleIds == null || roleIds.isEmpty()) {
@@ -104,7 +100,6 @@ public class UserService {
         }
 
         boolean isSameUser = user.getUsername().equals(authenticatedUsername);
-
         boolean hasAdminRole = hasRole(user.getRoles(), "ADMIN");
         boolean keepsAdminRole = hasRole(roles, "ADMIN");
 
@@ -119,11 +114,9 @@ public class UserService {
         return appUserRepository.save(user);
     }
 
-    public AppUser setEnabled(
-            Long userId,
-            boolean enabled,
-            String authenticatedUsername) {
-
+    public AppUser setEnabled(Long userId,
+                              boolean enabled,
+                              String authenticatedUsername) {
         AppUser user = findById(userId);
 
         if (!enabled && user.getUsername().equals(authenticatedUsername)) {
@@ -135,6 +128,10 @@ public class UserService {
         user.setEnabled(enabled);
 
         return appUserRepository.save(user);
+    }
+
+    public boolean hasRole(AppUser user, String roleName) {
+        return hasRole(user.getRoles(), roleName);
     }
 
     private boolean hasRole(Collection<Role> roles, String roleName) {

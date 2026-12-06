@@ -15,7 +15,6 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @NotNull(message = "El estado del pedido es obligatorio")
@@ -23,7 +22,7 @@ public class Order {
     @Column(nullable = false)
     private OrderStatus status;
 
-    @NotNull(message = "El usuario es obligatorio")
+    @NotNull(message = "El usuario del pedido es obligatorio")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
@@ -43,6 +42,11 @@ public class Order {
         if (createdAt == null) {
             createdAt = LocalDateTime.now();
         }
+    }
+
+    public void addItem(OrderItem item) {
+        items.add(item);
+        item.setOrder(this);
     }
 
     public Long getId() {
