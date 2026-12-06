@@ -81,6 +81,20 @@ La aplicación estará disponible en:
 
 http://localhost:8080
 
+## Usuarios de prueba
+
+Al arrancar la aplicación por primera vez, si las ocho tablas de la base de datos están vacías, se crean automáticamente los datos iniciales, incluidos los siguientes usuarios:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin` | `Admin123!` | ADMIN |
+| `gestor` | `Gestor123!` | GESTOR |
+| `cliente` | `Cliente123!` | CLIENTE |
+
+Estas cuentas permiten acceder a la aplicación con los tres roles disponibles.
+
+Las contraseñas se almacenan cifradas mediante BCrypt. Los usuarios y contraseñas indicados son exclusivamente para pruebas en el entorno de desarrollo.
+
 ## Repositorio
 
 Repositorio público de GitHub:

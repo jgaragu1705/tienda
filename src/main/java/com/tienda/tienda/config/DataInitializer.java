@@ -108,84 +108,39 @@ public class DataInitializer implements CommandLineRunner {
 
         // USUARIOS
 
-        AppUser admin = createUser(
-                "admin", "admin@tienda.com", "Admin123!", adminRole);
-
-        AppUser gestor = createUser(
-                "gestor", "gestor@tienda.com", "Gestor123!", gestorRole);
-
-        AppUser cliente = createUser(
-                "cliente", "cliente@tienda.com", "Cliente123!", clienteRole);
+        createUser("admin", "admin@tienda.com", "Admin123!", adminRole);
+        createUser("gestor", "gestor@tienda.com", "Gestor123!", gestorRole);
+        createUser("cliente", "cliente@tienda.com", "Cliente123!", clienteRole);
 
         // CATEGORÍAS
 
-        Category tecnologia = new Category();
-        tecnologia.setName("Tecnología");
-        tecnologia.setDescription("Productos electrónicos y tecnológicos");
-        tecnologia = categoryService.save(tecnologia);
+        Category tecnologia = createCategory(
+                "Tecnología", "Productos electrónicos y tecnológicos");
 
-        Category hogar = new Category();
-        hogar.setName("Hogar");
-        hogar.setDescription("Artículos para el hogar");
-        hogar = categoryService.save(hogar);
+        Category hogar = createCategory(
+                "Hogar", "Artículos para el hogar");
 
-        Category ropa = new Category();
-        ropa.setName("Ropa");
-        ropa.setDescription("Prendas de vestir y complementos");
-        ropa = categoryService.save(ropa);
+        Category ropa = createCategory(
+                "Ropa", "Prendas de vestir y complementos");
 
-        Category deporte = new Category();
-        deporte.setName("Deporte");
-        deporte.setDescription("Material y accesorios deportivos");
-        deporte = categoryService.save(deporte);
+        Category deporte = createCategory(
+                "Deporte", "Material y accesorios deportivos");
 
         // MARCAS
 
-        Brand samsung = new Brand();
-        samsung.setName("Samsung");
-        samsung.setCountry("Corea del Sur");
-        samsung = brandService.save(samsung);
-
-        Brand apple = new Brand();
-        apple.setName("Apple");
-        apple.setCountry("Estados Unidos");
-        apple = brandService.save(apple);
-
-        Brand nike = new Brand();
-        nike.setName("Nike");
-        nike.setCountry("Estados Unidos");
-        nike = brandService.save(nike);
-
-        Brand philips = new Brand();
-        philips.setName("Philips");
-        philips.setCountry("Países Bajos");
-        philips = brandService.save(philips);
+        Brand samsung = createBrand("Samsung", "Corea del Sur");
+        Brand apple = createBrand("Apple", "Estados Unidos");
+        Brand nike = createBrand("Nike", "Estados Unidos");
+        Brand philips = createBrand("Philips", "Países Bajos");
 
         // ETIQUETAS
 
-        Tag oferta = new Tag();
-        oferta.setName("Oferta");
-        oferta = tagService.save(oferta);
-
-        Tag nuevo = new Tag();
-        nuevo.setName("Nuevo");
-        nuevo = tagService.save(nuevo);
-
-        Tag destacado = new Tag();
-        destacado.setName("Destacado");
-        destacado = tagService.save(destacado);
-
-        Tag recomendado = new Tag();
-        recomendado.setName("Recomendado");
-        recomendado = tagService.save(recomendado);
-
-        Tag bestseller = new Tag();
-        bestseller.setName("Más vendido");
-        bestseller = tagService.save(bestseller);
-
-        Tag temporada = new Tag();
-        temporada.setName("Temporada");
-        temporada = tagService.save(temporada);
+        Tag oferta = createTag("Oferta");
+        Tag nuevo = createTag("Nuevo");
+        Tag destacado = createTag("Destacado");
+        Tag recomendado = createTag("Recomendado");
+        Tag bestseller = createTag("Más vendido");
+        Tag temporada = createTag("Temporada");
 
         // PRODUCTOS
 
@@ -193,7 +148,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Samsung Galaxy S25", "Smartphone Samsung de última generación",
                 "899.99", 30, tecnologia, samsung, Set.of(nuevo, destacado));
 
-        Product tablet = createProduct(
+        createProduct(
                 "Samsung Galaxy Tab S10", "Tablet para trabajo y entretenimiento",
                 "699.99", 30, tecnologia, samsung, Set.of(oferta, recomendado));
 
@@ -201,31 +156,31 @@ public class DataInitializer implements CommandLineRunner {
                 "Samsung Galaxy Buds", "Auriculares inalámbricos",
                 "149.99", 30, tecnologia, samsung, Set.of(bestseller, oferta));
 
-        Product iphone = createProduct(
+        createProduct(
                 "iPhone 17", "Smartphone Apple",
                 "1099.99", 30, tecnologia, apple, Set.of(nuevo, destacado));
 
-        Product reloj = createProduct(
+        createProduct(
                 "Apple Watch Series", "Reloj inteligente",
                 "449.99", 30, tecnologia, apple, Set.of(recomendado, nuevo));
 
-        Product portatil = createProduct(
+        createProduct(
                 "MacBook Air", "Ordenador portátil ligero",
                 "1299.99", 30, tecnologia, apple, Set.of(destacado, bestseller));
 
-        Product batidora = createProduct(
+        createProduct(
                 "Batidora Philips", "Batidora de vaso para cocina",
                 "59.99", 30, hogar, philips, Set.of(oferta, temporada));
 
-        Product cafetera = createProduct(
+        createProduct(
                 "Cafetera Philips", "Cafetera automática para el hogar",
                 "129.99", 30, hogar, philips, Set.of(recomendado, bestseller));
 
-        Product lampara = createProduct(
+        createProduct(
                 "Lámpara LED Philips", "Lámpara LED de bajo consumo",
                 "34.99", 30, hogar, philips, Set.of(nuevo, oferta));
 
-        Product camiseta = createProduct(
+        createProduct(
                 "Camiseta Nike Sportswear", "Camiseta deportiva de algodón",
                 "29.99", 30, ropa, nike, Set.of(temporada, oferta));
 
@@ -283,9 +238,32 @@ public class DataInitializer implements CommandLineRunner {
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
         user.setEnabled(true);
-        user.setRoles(Set.of(role));
+        user.setRoles(new HashSet<>(Set.of(role)));
 
         return appUserRepository.save(user);
+    }
+
+    private Category createCategory(String name, String description) {
+        Category category = new Category();
+        category.setName(name);
+        category.setDescription(description);
+
+        return categoryService.save(category);
+    }
+
+    private Brand createBrand(String name, String country) {
+        Brand brand = new Brand();
+        brand.setName(name);
+        brand.setCountry(country);
+
+        return brandService.save(brand);
+    }
+
+    private Tag createTag(String name) {
+        Tag tag = new Tag();
+        tag.setName(name);
+
+        return tagService.save(tag);
     }
 
     private Product createProduct(
