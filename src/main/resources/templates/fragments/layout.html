@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(title, content)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">Tienda online</title>
+</head>
+
+<body>
+
+<header>
+    <h1><a th:href="@{/}">Tienda online</a></h1>
+
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/products}">Productos</a>
+        <a th:href="@{/categories}">Categorías</a>
+        <a th:href="@{/brands}">Marcas</a>
+        <a th:href="@{/tags}">Etiquetas</a>
+
+        <span sec:authorize="hasRole('CLIENTE')">
+            <a th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+            <a th:href="@{/pedidos/mis}">Mis pedidos</a>
+        </span>
+
+        <span sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+            <a th:href="@{/pedidos}">Gestionar pedidos</a>
+        </span>
+
+        <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin/usuarios}">Usuarios</a>
+        </span>
+    </nav>
+
+    <div sec:authorize="isAuthenticated()">
+        <span>Sesión iniciada como:</span>
+        <strong sec:authentication="name"></strong>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+
+    <div sec:authorize="isAnonymous()">
+        <a th:href="@{/login}">Iniciar sesión</a>
+        <a th:href="@{/registro}">Registrarse</a>
+    </div>
+</header>
+
+<hr>
+
+<div th:if="${mensaje}" th:text="${mensaje}"></div>
+<div th:if="${error}" th:text="${error}"></div>
+
+<main th:replace="${content}">
+    Contenido de la página
+</main>
+
+<hr>
+
+<footer>
+    <p>Tienda online - Proyecto DAW</p>
+</footer>
+
+</body>
+</html>

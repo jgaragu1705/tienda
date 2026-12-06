@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title th:text="${category.id == null ? 'Nueva categoría' : 'Editar categoría'}">
+        Categoría
+    </title>
+</head>
+
+<body>
+<main>
+
+    <h2 th:if="${category.id == null}">Nueva categoría</h2>
+    <h2 th:unless="${category.id == null}">Editar categoría</h2>
+
+    <form th:action="@{/categories/guardar}"
+          th:object="${category}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="name">Nombre</label>
+            <input type="text" id="name" th:field="*{name}">
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"></p>
+        </div>
+
+        <div>
+            <label for="description">Descripción</label>
+            <textarea id="description"
+                      th:field="*{description}"></textarea>
+
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}"></p>
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/categories}">Cancelar</a>
+
+    </form>
+
+</main>
+</body>
+</html>

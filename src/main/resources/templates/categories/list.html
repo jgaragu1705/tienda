@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Categorías</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Categorías</h2>
+
+    <a sec:authorize="hasAnyRole('GESTOR', 'ADMIN')"
+       th:href="@{/categories/nuevo}">
+        Nueva categoría
+    </a>
+
+    <p th:if="${#lists.isEmpty(categories)}">
+        No hay categorías registradas.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(categories)}" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+                    Acciones
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="category : ${categories}">
+                <td th:text="${category.id}"></td>
+                <td th:text="${category.name}"></td>
+                <td th:text="${category.description}"></td>
+
+                <td sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+
+                    <a th:href="@{/categories/editar/{id}(id=${category.id})}">
+                        Editar
+                    </a>
+
+                    <form sec:authorize="hasRole('ADMIN')"
+                          th:action="@{/categories/eliminar/{id}(id=${category.id})}"
+                          method="post">
+
+                        <button type="submit">Eliminar</button>
+                    </form>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>
