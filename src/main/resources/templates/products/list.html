@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title>Productos</title>
+</head>
+
+<body>
+<main>
+
+    <h2>Productos</h2>
+
+    <a sec:authorize="hasAnyRole('GESTOR', 'ADMIN')"
+       th:href="@{/products/nuevo}">
+        Nuevo producto
+    </a>
+
+    <form th:action="@{/products}" method="get">
+
+        <label for="categoryId">Categoría</label>
+        <select id="categoryId" name="categoryId">
+            <option value="">Todas las categorías</option>
+
+            <option th:each="category : ${categories}"
+                    th:value="${category.id}"
+                    th:text="${category.name}"
+                    th:selected="${categoryId != null and categoryId == category.id}">
+            </option>
+        </select>
+
+        <label for="q">Buscar</label>
+        <input type="text"
+               id="q"
+               name="q"
+               th:value="${q}"
+               placeholder="Nombre del producto">
+
+        <button type="submit">Filtrar</button>
+        <a th:href="@{/products}">Limpiar filtros</a>
+
+    </form>
+
+    <p th:if="${#lists.isEmpty(products)}">
+        No hay productos registrados.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(products)}" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Marca</th>
+                <th>Etiquetas</th>
+                <th sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+                    Acciones
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.description}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.stock}"></td>
+                <td th:text="${product.category.name}"></td>
+                <td th:text="${product.brand.name}"></td>
+
+                <td>
+                    <span th:each="tag, iter : ${product.tags}">
+                        <span th:text="${tag.name}"></span>
+                        <span th:if="${not iter.last}">, </span>
+                    </span>
+                </td>
+
+                <td sec:authorize="hasAnyRole('GESTOR', 'ADMIN')">
+
+                    <a th:href="@{/products/editar/{id}(id=${product.id})}">
+                        Editar
+                    </a>
+
+                    <form sec:authorize="hasRole('ADMIN')"
+                          th:action="@{/products/eliminar/{id}(id=${product.id})}"
+                          method="post">
+                        <button type="submit">Eliminar</button>
+                    </form>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

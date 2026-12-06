@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+
+<head>
+    <title th:text="${productForm.id == null ? 'Nuevo producto' : 'Editar producto'}">
+        Producto
+    </title>
+</head>
+
+<body>
+<main>
+
+    <h2 th:if="${productForm.id == null}">Nuevo producto</h2>
+    <h2 th:unless="${productForm.id == null}">Editar producto</h2>
+
+    <form th:action="@{/products/guardar}"
+          th:object="${productForm}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div>
+            <label for="name">Nombre</label>
+            <input type="text" id="name" th:field="*{name}">
+
+            <p th:if="${#fields.hasErrors('name')}"
+               th:errors="*{name}"></p>
+        </div>
+
+        <div>
+            <label for="description">Descripción</label>
+            <textarea id="description"
+                      th:field="*{description}"></textarea>
+
+            <p th:if="${#fields.hasErrors('description')}"
+               th:errors="*{description}"></p>
+        </div>
+
+        <div>
+            <label for="price">Precio</label>
+            <input type="number"
+                   id="price"
+                   step="0.01"
+                   th:field="*{price}">
+
+            <p th:if="${#fields.hasErrors('price')}"
+               th:errors="*{price}"></p>
+        </div>
+
+        <div>
+            <label for="stock">Stock</label>
+            <input type="number"
+                   id="stock"
+                   step="1"
+                   th:field="*{stock}">
+
+            <p th:if="${#fields.hasErrors('stock')}"
+               th:errors="*{stock}"></p>
+        </div>
+
+        <div>
+            <label for="categoryId">Categoría</label>
+            <select id="categoryId" th:field="*{categoryId}">
+                <option value="">Selecciona una categoría</option>
+
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">
+                </option>
+            </select>
+
+            <p th:if="${#fields.hasErrors('categoryId')}"
+               th:errors="*{categoryId}"></p>
+        </div>
+
+        <div>
+            <label for="brandId">Marca</label>
+            <select id="brandId" th:field="*{brandId}">
+                <option value="">Selecciona una marca</option>
+
+                <option th:each="brand : ${brands}"
+                        th:value="${brand.id}"
+                        th:text="${brand.name}">
+                </option>
+            </select>
+
+            <p th:if="${#fields.hasErrors('brandId')}"
+               th:errors="*{brandId}"></p>
+        </div>
+
+        <div>
+            <p>Etiquetas</p>
+
+            <div th:each="tag : ${tags}">
+                <label>
+                    <input type="checkbox"
+                           name="tagIds"
+                           th:value="${tag.id}"
+                           th:checked="${productForm.tagIds != null and #lists.contains(productForm.tagIds, tag.id)}">
+                    <span th:text="${tag.name}"></span>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit">Guardar</button>
+        <a th:href="@{/products}">Cancelar</a>
+
+    </form>
+
+</main>
+</body>
+</html>
