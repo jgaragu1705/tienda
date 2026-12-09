@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Administración de usuarios</title>
+</head>
+<body>
+<main>
+    <h1>Administración de usuarios</h1>
+
+    <p>Gestiona los usuarios, sus roles y el estado de sus cuentas.</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Correo electrónico</th>
+            <th>Roles</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.username}"></td>
+            <td th:text="${user.email}"></td>
+
+            <td>
+                <span th:each="role, iterStat : ${user.roles}">
+                    <span th:text="${role.name}"></span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+            </td>
+
+            <td>
+                <span th:if="${user.enabled}">Activo</span>
+                <span th:unless="${user.enabled}">Desactivado</span>
+            </td>
+
+            <td>
+                <a th:href="@{/admin/usuarios/editar/{id}(id=${user.id})}">
+                    Editar roles
+                </a>
+
+                <form th:action="@{/admin/usuarios/{id}/activar(id=${user.id})}"
+                      method="post">
+
+                    <input type="hidden"
+                           name="enabled"
+                           th:value="${!user.enabled}">
+
+                    <button type="submit"
+                            th:text="${user.enabled ? 'Desactivar' : 'Activar'}">
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 package com.tienda.tienda.service;
 
 import com.tienda.tienda.dto.UserRegistrationForm;
@@ -71,6 +72,10 @@ public class UserService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Usuario no encontrado con ID: " + id
                 ));
+    }
+
+    public List<Role> findAllRoles() {
+        return roleRepository.findAll();
     }
 
     public AppUser findByUsername(String username) {

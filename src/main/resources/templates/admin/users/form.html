@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Editar roles de usuario</title>
+</head>
+<body>
+<main>
+    <h1>Editar roles de usuario</h1>
+
+    <p>
+        Usuario:
+        <strong th:text="${user.username}"></strong>
+    </p>
+
+    <p>
+        Correo electrónico:
+        <span th:text="${user.email}"></span>
+    </p>
+
+    <form th:action="@{/admin/usuarios/guardar}" method="post">
+
+        <input type="hidden" name="id" th:value="${user.id}">
+
+        <fieldset>
+            <legend>Roles del usuario</legend>
+
+            <div th:each="role : ${roles}">
+                <label>
+                    <input type="checkbox"
+                           name="roleIds"
+                           th:value="${role.id}"
+                           th:checked="${selectedRoleIds.contains(role.id)}">
+
+                    <span th:text="${role.name}"></span>
+                </label>
+            </div>
+        </fieldset>
+
+        <button type="submit">Guardar cambios</button>
+
+        <a th:href="@{/admin/usuarios}">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>
